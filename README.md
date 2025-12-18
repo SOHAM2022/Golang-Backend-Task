@@ -60,13 +60,47 @@ PostgreSQL Database
 
 ## 🚀 Quick Start
 
-### Prerequisites
+### Option 1: Using Docker (Recommended) 🐳
 
-- Go 1.25+
-- PostgreSQL
-- SQLC
+**Prerequisites:** Docker and Docker Compose installed
 
-### Installation
+1. **Clone the repository**
+```bash
+git clone <your-repo-url>
+cd "Go - Backend Development Task"
+```
+
+2. **Start the application**
+```bash
+docker-compose up -d
+```
+
+That's it! The application and PostgreSQL database will start automatically.
+- API: `http://localhost:3000`
+- Database: `localhost:5433` (mapped to avoid conflict with local PostgreSQL)
+
+**Note:** If you don't have a local PostgreSQL running, you can change port `5433` back to `5432` in `docker-compose.yml`.
+
+3. **View logs**
+```bash
+docker-compose logs -f app
+```
+
+4. **Stop the application**
+```bash
+docker-compose down
+```
+
+5. **Stop and remove volumes (clean slate)**
+```bash
+docker-compose down -v
+```
+
+---
+
+### Option 2: Local Development (Without Docker)
+
+**Prerequisites:** Go 1.25+, PostgreSQL, SQLC
 
 1. **Clone the repository**
 ```bash
@@ -215,16 +249,40 @@ curl -X POST http://localhost:3000/api/v1/users \
 curl http://localhost:3000/api/v1/users/1
 ```
 
+## � Docker Commands
+
+```bash
+# Build and start all services
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+
+# Stop services
+docker-compose down
+
+# Rebuild after code changes
+docker-compose up -d --build
+
+# Remove all data (fresh start)
+docker-compose down -v
+
+# Execute commands in running container
+docker-compose exec app sh
+```
+
 ## 📝 Environment Variables
 
 ```env
-DB_HOST=localhost
+DB_HOST=localhost          # Use 'postgres' when running with Docker
 DB_PORT=5432
 DB_USER=postgres
 DB_PASSWORD=your_password
 DB_NAME=userdb
 SERVER_PORT=3000
 ```
+
+**Note:** When using Docker Compose, environment variables are configured automatically in `docker-compose.yml`.
 
 ## 🔧 Development
 
@@ -233,5 +291,11 @@ Generate SQLC code after modifying SQL queries:
 ```bash
 sqlc generate
 ```
+
+### Local Development Workflow
+
+1. Make code changes
+2. Run `go run cmd/server/main.go` to test locally
+3. Or rebuild Docker: `docker-compose up -d --build`
 
 
